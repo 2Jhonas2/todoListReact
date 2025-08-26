@@ -1,35 +1,57 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import TareaItem from "./TareaItem";
+import { useState } from "react";
+import "./App.css";
+
+export default function App() {
+  const [tareas, setTareas] = useState([]);
+  const [input, setInput] = useState("");
+
+  const agregarTarea = () => {
+    if (input.trim()) {
+      setTareas([
+        ...tareas,
+        { id: Date.now(), texto: input.trim(), completed: false },
+      ]);
+      setInput("");
+    }
+  };
+
+  const toggleCompletada = (id) => {
+    setTareas(
+      tareas.map((tarea) =>
+        tarea.id === id ? { ...tarea, completed: !tarea.completed } : tarea
+      )
+    );
+  };
+
+  const eliminarTarea = (id) => {
+    setTareas(tareas.filter((tarea) => tarea.id !== id));
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
+    <div id="root">
+      <h1>LISTA DE TAREAS</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <input
+          type="text"
+          className="input"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Añadir Tarea"
+        />
+        <button onClick={agregarTarea}>Añadir tareas</button>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      <div>
+        {tareas.map((tarea) => (
+          <TareaItem
+            key={tarea.id}
+            tarea={tarea}
+            toggleCompleted={toggleCompletada}
+            eliminarTarea={eliminarTarea}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
-
-export default App
