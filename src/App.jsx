@@ -1,4 +1,3 @@
-
 import TareaItem from "./TareaItem";
 import { useState } from "react";
 import "./App.css";
@@ -29,6 +28,14 @@ export default function App() {
     setTareas(tareas.filter((tarea) => tarea.id !== id));
   };
 
+  const editarTarea = (id, nuevoTexto) => {
+    setTareas(
+      tareas.map((tarea) =>
+        tarea.id === id ? { ...tarea, texto: nuevoTexto } : tarea
+      )
+    );
+  };
+
   return (
     <div id="root">
       <h1>LISTA DE TAREAS</h1>
@@ -49,6 +56,7 @@ export default function App() {
             tarea={tarea}
             toggleCompleted={toggleCompletada}
             eliminarTarea={eliminarTarea}
+            editarTarea={editarTarea}
           />
         ))}
       </div>
